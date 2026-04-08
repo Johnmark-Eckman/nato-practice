@@ -1,0 +1,1 @@
+this is my first genuine repo and mini project. literally the only inspiration for doing this was doomscrolling and realizing that I felt an ounce of interest in memorizing the nato alphabet while also wanting to make something out of it.
