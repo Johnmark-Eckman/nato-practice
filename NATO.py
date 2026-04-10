@@ -4,9 +4,9 @@ import random
 NATOLIST = ("ALPHA", "BRAVO", "CHARLIE", "DELTA", "ECHO", "FOXTROT", "GOLF", "HOTEL", "INDIA", "JULIETT", "KILO", "LIMA", "MIKE", "NOVEMBER", "OSCAR", "PAPA", "QUEBEC", "ROMEO", "SIERRA", "TANGO", "UNIFORM", "VICTOR", "WHISKEY", "X-RAY", "YANKEE", "ZULU")
 ALPHABET = ("A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O", "P", "Q", "R", "S", "T", "U", "V", "W", "X", "Y", "Z")
 
-myDict = {}
+natoDict = {}
 for i in range(26):
-    myDict[ALPHABET[i]] = NATOLIST[i]
+    natoDict[ALPHABET[i]] = NATOLIST[i]
 
 def main():
     print("Hi i haven't coded in a while but i got bored so we're gonna learn the NATO Alphabet")
@@ -16,7 +16,8 @@ def main():
             "(1) Study List\n" \
             "(2) Try in Alphabetical Order\n" \
             "(3) Randomized One List\n" \
-            "(4) Leave"
+            "(4) Randomized Infinite\n" \
+            "(5) Leave"
         )
 
         userInput = input("Enter number to start: ")
@@ -32,17 +33,18 @@ def main():
             for i in range(26):
                 # take the ordered key from dictionary, then ask user to type the value and compare
                 userInput = input(ALPHABET[i] + " : ")
-                if userInput.upper() == myDict[ALPHABET[i]]:
+                if userInput.upper() == natoDict[ALPHABET[i]]:
                     print("Correct\n")
 
                 else:
-                    print("Incorrect -- " + myDict[ALPHABET[i]] + "\n")
+                    print("Incorrect -- " + natoDict[ALPHABET[i]] + "\n")
                     correctCounter -= 1
-                    missedLyst.append(myDict[ALPHABET[i]])
+                    missedLyst.append(natoDict[ALPHABET[i]])
 
             # combines the missedLyst words into one readable sentence
             st = ", ".join(missedLyst)
-            print("You got " + str(correctCounter) + "/26.\nMissed: " + st)
+            print("You got " + str(correctCounter) + "/26.")
+            print("Missed: " + st)
 
         elif userInput == "3":
             # create a new list that copies the alphabet tuple, letters will be removed
@@ -64,21 +66,45 @@ def main():
                 if userAnswer == "0":
                     break
 
-                elif userAnswer.upper() == myDict[letter]:
+                elif userAnswer.upper() == natoDict[letter]:
                     print("Correct\n")
 
                 else:
-                    print("Incorrect -- " + myDict[letter] + "\n")
+                    print("Incorrect -- " + natoDict[letter] + "\n")
                     correctCounter -= 1
-                    missedLyst.append(myDict[letter])
+                    missedLyst.append(natoDict[letter])
 
                 # After completing one letter, remove from list
                 alphList.remove(letter)
                 
             st = ", ".join(missedLyst)
-            print("You got " + str(correctCounter) + "/26.\nMissed: " + st)
+            print("You got " + str(correctCounter) + "/26.")
+            print("Missed: " + st)
 
         elif userInput == "4":
+
+            totalPrompts = 0
+            incorrectCounter = 0
+            print("\nRandom Testing (Infinite) : Provide The Correct Answer or type 0 to exit")
+
+            while True:
+                letter = ALPHABET[random.randint(0, 25)]
+                userAnswer = input(letter + " : ")
+
+                if userAnswer.upper() == natoDict[letter]:
+                    print("Correct\n")
+
+                elif userAnswer == "0":
+                    break
+                
+                else:
+                    print("Incorrect -- " + natoDict[letter] + "\n")
+                    incorrectCounter += 1
+                
+                totalPrompts += 1
+            print("You got " + str(totalPrompts - incorrectCounter) + "/" + str(totalPrompts) + "\n")
+
+        elif userInput == "5":
             break
 
 if __name__ == "__main__":
