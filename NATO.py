@@ -10,6 +10,7 @@ for i in range(26):
 
 def main():
     print("Hi i haven't coded in a while but i got bored so we're gonna learn the NATO Alphabet")
+
     while True:
         print(
             "(1) Study List\n" \
@@ -25,12 +26,11 @@ def main():
         elif userInput == "2":
             print("\nLet's get started!\n")
 
-        #track a counter and list of words missed
             correctCounter = 26
             missedLyst = []
 
             for i in range(26):
-#take the ordered key from dictionary, then ask user to type the value and compare
+                # take the ordered key from dictionary, then ask user to type the value and compare
                 userInput = input(ALPHABET[i] + " : ")
                 if userInput.upper() == myDict[ALPHABET[i]]:
                     print("Correct\n")
@@ -42,25 +42,41 @@ def main():
 
             # combines the missedLyst words into one readable sentence
             st = ", ".join(missedLyst)
-
             print("You got " + str(correctCounter) + "/26.\nMissed: " + st)
 
         elif userInput == "3":
-            print("\nRandom Testing : Provide The Correct Answer or type 0 to exit")
+            # create a new list that copies the alphabet tuple, letters will be removed
+            alphList = list(ALPHABET)
+            correctCounter = 26
+            missedLyst = []
 
+            print("\nRandom Testing : Provide The Correct Answer or type 0 to exit")
+            print(len(alphList))
             while True:
-                letter = ALPHABET[random.randint(0, 25)]
-                answer = myDict[letter]
+
+                # Conditional that stops when list is []
+                if len(alphList) == 0:
+                    break
+                letter = alphList[random.randint(0, len(alphList) - 1)]
+                # answer = myDict[letter]
                 userAnswer = input(letter + " : ")
 
                 if userAnswer == "0":
                     break
-                elif userAnswer == answer:
+
+                elif userAnswer.upper() == myDict[letter]:
                     print("Correct\n")
+
                 else:
-                    print("Incorrect -- " + answer + "\n")
+                    print("Incorrect -- " + myDict[letter] + "\n")
+                    correctCounter -= 1
+                    missedLyst.append(myDict[letter])
 
-
+                # After completing one letter, remove from list
+                alphList.remove(letter)
+                
+            st = ", ".join(missedLyst)
+            print("You got " + str(correctCounter) + "/26.\nMissed: " + st)
 
         elif userInput == "4":
             break
